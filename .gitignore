@@ -1,0 +1,9 @@
+# Only the website goes to GitHub Pages: sources, originals and tool folders stay local.
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/css/
+!/js/
+!/img/
+!/files/
