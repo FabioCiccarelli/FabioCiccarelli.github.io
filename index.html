@@ -16,6 +16,8 @@
 <canvas id="sky" aria-hidden="true"></canvas>
 
 <main>
+<!-- Every link that leaves the site opens in a new tab: target="_blank" rel="noopener".
+     Links inside the site (#...) and the paper PDFs, which download, stay as they are. -->
 
 <!-- HOME -->
 <section class="screen title shade" id="start" aria-label="Home">
@@ -33,9 +35,9 @@
        draws each from data-site (its logo) and data-board (its name on the board). In text mode,
        and without JavaScript, a row of links with these logos -->
   <nav class="signs" aria-label="Profiles">
-    <a class="sign" href="https://github.com/FabioCiccarelli" data-site="github" data-board="GitHub"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="#1f2328" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span class="nm">GitHub</span></a>
-    <a class="sign" href="https://scholar.google.com/citations?user=rDLlcuEAAAAJ" data-site="scholar" data-board="Scholar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="17" r="7" fill="#a0c3ff"/><path fill="#4285f4" d="M12 0 24 9.5 12 19 0 9.5z"/><path fill="#356ac3" d="M5.7 14.5 12 19l6.3-4.5a7 7 0 0 0-12.6 0z"/></svg><span class="nm">Google Scholar</span></a>
-    <a class="sign" href="https://www.linkedin.com/in/f-ciccarelli" data-site="linkedin" data-board="LinkedIn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="3" fill="#0a66c2"/><g fill="#fff"><circle cx="6.6" cy="6.4" r="1.9"/><rect x="5" y="9.4" width="3.2" height="10.2"/><path d="M10.4 9.4h3.1v1.4c.5-.9 1.7-1.7 3.4-1.7 3.3 0 3.9 2.1 3.9 4.9v5.6h-3.2v-5c0-1.2 0-2.7-1.7-2.7s-2 1.3-2 2.6v5.1h-3.2z"/></g></svg><span class="nm">LinkedIn</span></a>
+    <a class="sign" href="https://github.com/FabioCiccarelli" target="_blank" rel="noopener" data-site="github" data-board="GitHub"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="#1f2328" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span class="nm">GitHub</span></a>
+    <a class="sign" href="https://scholar.google.com/citations?user=rDLlcuEAAAAJ" target="_blank" rel="noopener" data-site="scholar" data-board="Scholar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="17" r="7" fill="#a0c3ff"/><path fill="#4285f4" d="M12 0 24 9.5 12 19 0 9.5z"/><path fill="#356ac3" d="M5.7 14.5 12 19l6.3-4.5a7 7 0 0 0-12.6 0z"/></svg><span class="nm">Google Scholar</span></a>
+    <a class="sign" href="https://www.linkedin.com/in/f-ciccarelli" target="_blank" rel="noopener" data-site="linkedin" data-board="LinkedIn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="3" fill="#0a66c2"/><g fill="#fff"><circle cx="6.6" cy="6.4" r="1.9"/><rect x="5" y="9.4" width="3.2" height="10.2"/><path d="M10.4 9.4h3.1v1.4c.5-.9 1.7-1.7 3.4-1.7 3.3 0 3.9 2.1 3.9 4.9v5.6h-3.2v-5c0-1.2 0-2.7-1.7-2.7s-2 1.3-2 2.6v5.1h-3.2z"/></g></svg><span class="nm">LinkedIn</span></a>
   </nav>
 </section>
 
@@ -70,37 +72,37 @@
       <li>
         <span class="yr" data-px>2027</span>
         <div>
-          <h3><a href="https://doi.org/10.1016/j.dam.2026.09.019">Strength of the upper bounds for the Edge-Weighted Maximum Clique Problem</a></h3>
+          <h3><a href="https://doi.org/10.1016/j.dam.2026.09.019" target="_blank" rel="noopener">Strength of the upper bounds for the Edge-Weighted Maximum Clique Problem</a></h3>
           <p class="authors"><b>F. Ciccarelli</b>, V. Dose, F. Furini, M. Monaci</p>
           <p class="venue">Discrete Applied Mathematics</p>
-          <p class="links"><a class="chip" href="https://doi.org/10.1016/j.dam.2026.09.019">Published paper&nbsp;►</a><a class="chip" href="files/papers/ewmcp-upper-bounds.pdf" download="Ciccarelli-Dose-Furini-Monaci_EWMCP-upper-bounds.pdf">PDF&nbsp;►</a><a class="chip" href="https://github.com/FabioCiccarelli/EWMCP_Bounds">GitHub&nbsp;►</a></p>
+          <p class="links"><a class="chip" href="https://doi.org/10.1016/j.dam.2026.09.019" target="_blank" rel="noopener">Published paper&nbsp;►</a><a class="chip" href="files/papers/ewmcp-upper-bounds.pdf" download="Ciccarelli-Dose-Furini-Monaci_EWMCP-upper-bounds.pdf">PDF&nbsp;►</a><a class="chip" href="https://github.com/FabioCiccarelli/EWMCP_Bounds" target="_blank" rel="noopener">GitHub&nbsp;►</a></p>
         </div>
       </li>
       <li>
         <span class="yr" data-px>2026</span>
         <div>
-          <h3><a href="https://doi.org/10.1111/itor.70302">The colored knapsack problem: structural properties and exact algorithms</a></h3>
+          <h3><a href="https://doi.org/10.1111/itor.70302" target="_blank" rel="noopener">The colored knapsack problem: structural properties and exact algorithms</a></h3>
           <p class="authors"><b>F. Ciccarelli</b>, A. Helber, E. Mühmer</p>
           <p class="venue">International Transactions in Operational Research</p>
-          <p class="links"><a class="chip" href="https://doi.org/10.1111/itor.70302">Published paper&nbsp;►</a><a class="chip" href="files/papers/colored-knapsack-exact.pdf" download="Ciccarelli-Helber-Muehmer_colored-knapsack.pdf">PDF&nbsp;►</a><a class="chip" href="https://github.com/FabioCiccarelli/ColKP">GitHub&nbsp;►</a></p>
+          <p class="links"><a class="chip" href="https://doi.org/10.1111/itor.70302" target="_blank" rel="noopener">Published paper&nbsp;►</a><a class="chip" href="files/papers/colored-knapsack-exact.pdf" download="Ciccarelli-Helber-Muehmer_colored-knapsack.pdf">PDF&nbsp;►</a><a class="chip" href="https://github.com/FabioCiccarelli/ColKP" target="_blank" rel="noopener">GitHub&nbsp;►</a></p>
         </div>
       </li>
       <li>
         <span class="yr" data-px>2026</span>
         <div>
-          <h3><a href="https://doi.org/10.1016/j.ejor.2026.11.005">The Bin Packing Problem with Setups: formulations, structural properties and computational insights</a></h3>
+          <h3><a href="https://doi.org/10.1016/j.ejor.2026.11.005" target="_blank" rel="noopener">The Bin Packing Problem with Setups: formulations, structural properties and computational insights</a></h3>
           <p class="authors">R. Baldacci, <b>F. Ciccarelli</b>, S. Coniglio, V. Dose, F. Furini</p>
           <p class="venue">European Journal of Operational Research</p>
-          <p class="links"><a class="chip" href="https://doi.org/10.1016/j.ejor.2026.11.005">Published paper&nbsp;►</a><a class="chip" href="files/papers/bpps-formulations.pdf" download="Baldacci-Ciccarelli-Dose-Coniglio-Furini_BPPS.pdf">PDF&nbsp;►</a><a class="chip" href="https://github.com/FabioCiccarelli/BPPS">GitHub&nbsp;►</a></p>
+          <p class="links"><a class="chip" href="https://doi.org/10.1016/j.ejor.2026.11.005" target="_blank" rel="noopener">Published paper&nbsp;►</a><a class="chip" href="files/papers/bpps-formulations.pdf" download="Baldacci-Ciccarelli-Dose-Coniglio-Furini_BPPS.pdf">PDF&nbsp;►</a><a class="chip" href="https://github.com/FabioCiccarelli/BPPS" target="_blank" rel="noopener">GitHub&nbsp;►</a></p>
         </div>
       </li>
       <li>
         <span class="yr" data-px>2025</span>
         <div>
-          <h3><a href="https://doi.org/10.1016/j.est.2025.119135">Optimal sizing of energy storage systems in railway transportation</a></h3>
+          <h3><a href="https://doi.org/10.1016/j.est.2025.119135" target="_blank" rel="noopener">Optimal sizing of energy storage systems in railway transportation</a></h3>
           <p class="authors">E. Cesaroni, <b>F. Ciccarelli</b>, L. Palagi, A. Ruvio</p>
           <p class="venue">Journal of Energy Storage</p>
-          <p class="links"><a class="chip" href="https://doi.org/10.1016/j.est.2025.119135">Published paper&nbsp;►</a></p>
+          <p class="links"><a class="chip" href="https://doi.org/10.1016/j.est.2025.119135" target="_blank" rel="noopener">Published paper&nbsp;►</a></p>
         </div>
       </li>
     </ol>
@@ -123,7 +125,7 @@
       <li>
         <span class="yr" data-px>2026</span>
         <div>
-          <h3><a href="https://arxiv.org/abs/2610.18017">Inclusion-wise extremal knapsack problems are (mostly) hard to approximate</a></h3>
+          <h3><a href="https://arxiv.org/abs/2610.18017" target="_blank" rel="noopener">Inclusion-wise extremal knapsack problems are (mostly) hard to approximate</a></h3>
           <p class="authors"><b>F. Ciccarelli</b>, F. Furini, U. Pferschy, E. Rener</p>
           <p class="venue">arXiv preprint</p>
           <p class="links"><a class="chip" href="files/papers/extremal-knapsack.pdf" download="Ciccarelli-Furini-Pferschy-Rener_extremal-knapsack.pdf">PDF&nbsp;►</a></p>
@@ -132,7 +134,7 @@
       <li>
         <span class="yr" data-px>2026</span>
         <div>
-          <h3><a href="https://arxiv.org/abs/2609.17713">A tight 1/3-approximation algorithm and fully polynomial-time approximation schemes for the Colored Knapsack Problem</a></h3>
+          <h3><a href="https://arxiv.org/abs/2609.17713" target="_blank" rel="noopener">A tight 1/3-approximation algorithm and fully polynomial-time approximation schemes for the Colored Knapsack Problem</a></h3>
           <p class="authors"><b>F. Ciccarelli</b>, F. Furini</p>
           <p class="venue">arXiv preprint</p>
           <p class="links"><a class="chip" href="files/papers/colored-knapsack-approximation.pdf" download="Ciccarelli-Furini_colored-knapsack-approximation.pdf">PDF&nbsp;►</a></p>
@@ -141,16 +143,16 @@
       <li>
         <span class="yr" data-px>2026</span>
         <div>
-          <h3><a href="https://arxiv.org/abs/2602.04984">Branch-and-price strikes back for the k-vertex cut problem</a></h3>
+          <h3><a href="https://arxiv.org/abs/2602.04984" target="_blank" rel="noopener">Branch-and-price strikes back for the k-vertex cut problem</a></h3>
           <p class="authors"><b>F. Ciccarelli</b>, F. Furini, C. Hojny, M. Lübbecke</p>
           <p class="venue">arXiv preprint</p>
-          <p class="links"><a class="chip" href="files/papers/k-vertex-cut.pdf" download="Ciccarelli-Furini-Hojny-Luebbecke_k-vertex-cut.pdf">PDF&nbsp;►</a><a class="chip" href="https://github.com/FabioCiccarelli/BP_k-vertex-cut">GitHub&nbsp;►</a></p>
+          <p class="links"><a class="chip" href="files/papers/k-vertex-cut.pdf" download="Ciccarelli-Furini-Hojny-Luebbecke_k-vertex-cut.pdf">PDF&nbsp;►</a><a class="chip" href="https://github.com/FabioCiccarelli/BP_k-vertex-cut" target="_blank" rel="noopener">GitHub&nbsp;►</a></p>
         </div>
       </li>
       <li>
         <span class="yr" data-px>2025</span>
         <div>
-          <h3><a href="https://arxiv.org/abs/2512.24785">A tight 2-approximation algorithm for the Bin Packing Problem with Setups</a></h3>
+          <h3><a href="https://arxiv.org/abs/2512.24785" target="_blank" rel="noopener">A tight 2-approximation algorithm for the Bin Packing Problem with Setups</a></h3>
           <p class="authors">R. Baldacci, <b>F. Ciccarelli</b>, S. Coniglio, V. Dose, F. Furini</p>
           <p class="venue">arXiv preprint</p>
           <p class="links"><a class="chip" href="files/papers/bpps-2-approximation.pdf" download="Baldacci-Ciccarelli-Coniglio-Dose-Furini_BPPS-2-approximation.pdf">PDF&nbsp;►</a></p>
@@ -180,7 +182,7 @@
           <h3>Integer Programming and Combinatorial Optimization</h3>
           <p class="meta">Teaching assistant, MSc in Management Engineering, Sapienza University of Rome</p>
           <p class="desc">Tutorials and exercise sessions on combinatorial optimization models and methods. For the students of the course I built Bomberino, a web app that generates and solves linear and integer programming exercises.</p>
-          <p class="links"><a class="chip" href="https://fabiofurini.github.io/teaching/#integer-programming-and-combinatorial-optimization">Course website&nbsp;►</a><a class="chip" href="https://fabiociccarelli.github.io/bomberino/">Bomberino&nbsp;►</a><a class="chip" href="https://github.com/FabioCiccarelli/DP4Dummies">Dynamic programming slides&nbsp;►</a></p>
+          <p class="links"><a class="chip" href="https://fabiofurini.github.io/teaching/#integer-programming-and-combinatorial-optimization" target="_blank" rel="noopener">Course website&nbsp;►</a><a class="chip" href="https://fabiociccarelli.github.io/bomberino/" target="_blank" rel="noopener">Bomberino&nbsp;►</a><a class="chip" href="https://github.com/FabioCiccarelli/DP4Dummies" target="_blank" rel="noopener">Dynamic programming slides&nbsp;►</a></p>
         </div>
       </li>
       <li>
@@ -225,11 +227,11 @@
         <ol class="entries">
           <li>
             <span class="yr" data-px>Now</span>
-            <div><h3>PhD in Operations Research</h3><p class="meta">Sapienza University of Rome, since November 2023. Advisor: Prof. <a href="https://fabiofurini.github.io/">Fabio Furini</a></p></div>
+            <div><h3>PhD in Operations Research</h3><p class="meta">Sapienza University of Rome, since November 2023. Advisor: Prof. <a href="https://fabiofurini.github.io/" target="_blank" rel="noopener">Fabio Furini</a></p></div>
           </li>
           <li>
             <span class="yr" data-px>2025</span>
-            <div><h3>Research visit, RWTH Aachen</h3><p class="meta">Chair of Operations Research, Prof. <a href="https://www.or.rwth-aachen.de/en/details-staff/luebbecke.html">Marco Lübbecke</a>, September to December 2025. Column generation for packing and graph problems</p></div>
+            <div><h3>Research visit, RWTH Aachen</h3><p class="meta">Chair of Operations Research, Prof. <a href="https://www.or.rwth-aachen.de/en/details-staff/luebbecke.html" target="_blank" rel="noopener">Marco Lübbecke</a>, September to December 2025. Column generation for packing and graph problems</p></div>
           </li>
           <li>
             <span class="yr" data-px>2023</span>
@@ -242,7 +244,7 @@
         </ol>
       </div>
     </div>
-    <a class="btn" href="files/CV_FabioCiccarelli.pdf">Download the full CV (PDF)&nbsp;►</a>
+    <a class="btn" href="files/CV_FabioCiccarelli.pdf" target="_blank" rel="noopener">Download the full CV (PDF)&nbsp;►</a>
   </div>
 </section>
 
@@ -256,7 +258,7 @@
     <dl class="clist">
       <dt data-px>Email</dt><dd>f.ciccarelli@<wbr>uniroma1.it</dd>
       <dt data-px>Office</dt><dd>Room A115<br>Department of Computer, Control and Management Engineering (DIAG), Sapienza University of Rome, Via Ariosto 25, 00185 Rome</dd>
-      <dt data-px>Links</dt><dd><a href="https://scholar.google.com/citations?user=rDLlcuEAAAAJ">Google Scholar</a> <a href="https://orcid.org/0009-0005-5795-5574">ORCID</a> <a href="https://github.com/FabioCiccarelli">GitHub</a> <a href="https://www.linkedin.com/in/f-ciccarelli">LinkedIn</a></dd>
+      <dt data-px>Links</dt><dd><a href="https://scholar.google.com/citations?user=rDLlcuEAAAAJ" target="_blank" rel="noopener">Google Scholar</a> <a href="https://orcid.org/0009-0005-5795-5574" target="_blank" rel="noopener">ORCID</a> <a href="https://github.com/FabioCiccarelli" target="_blank" rel="noopener">GitHub</a> <a href="https://www.linkedin.com/in/f-ciccarelli" target="_blank" rel="noopener">LinkedIn</a></dd>
     </dl>
   </div>
 </section>
