@@ -160,6 +160,8 @@ a { color: var(--rust); }
 .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px !important; }
 .chip { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; background: var(--olive); color: var(--white); border: 2px solid var(--ink); box-shadow: inset 0 -3px 0 var(--olive2), inset 0 2px 0 #7b8247; font-size: 14px; font-weight: 600; text-decoration: none; }
 .chip:hover { background: var(--rust); box-shadow: inset 0 -3px 0 #6e260b, inset 0 2px 0 #c75a2c; }
+/* not a link yet: the paper is accepted but not out */
+.chip.soon, .chip.soon:hover { background: none; color: var(--olive); border-style: dashed; box-shadow: none; cursor: default; }
 @media (max-width: 480px) { .entries > li { grid-template-columns: minmax(0, 1fr); } }
 /* research, four papers a page: newer on the left, older on the right, the page in between */
 .pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 12px; margin-top: 18px; padding-top: 22px; border-top: 2px dashed var(--line); }
@@ -238,6 +240,7 @@ a { color: var(--rust); }
 .plain .authors b { color: #1d1d1f; }
 .plain .venue { color: #6b6b6b; font-weight: 400; }
 .plain .chip, .plain .chip:hover { padding: 0; min-height: 0; background: none; border: 0; box-shadow: none; color: #8e2b25; font-weight: 400; text-decoration: underline; }
+.plain .chip.soon { color: #6b6b6b; text-decoration: none; }
 .plain .links { gap: 16px; }
 .plain .entries h3 a { color: #1d1d1f; }
 .plain .pager { border-top: 1px solid #eee; }
