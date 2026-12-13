@@ -1,7 +1,8 @@
 /* The background: Rome in the summer sun, drawn at about arcade resolution (some 480 pixels
    across) and scaled up. The Colosseum as it stands today, forum columns, umbrella pines, a
    street of sampietrini, crates of
-   LP, MIP and B&B, a signpost to DIAG. Clouds drift, now and then a small plane crosses.
+   LP, MIP and B&B, and a signpost whose boards are the links to the profiles. Clouds drift,
+   now and then a small plane crosses.
    On load the three layers scroll in at different speeds, like the first screen of a stage.
    Nothing is ever drawn higher than the bottom of the text above it.
    Seeded by today's date. main.js drives it through Sky.start / stop / refit. */
@@ -24,9 +25,11 @@ const DARKER = { hi: 'lt', lt: 'md', md: 'sh', sh: 'dk', dk: 'dd', dd: 'dd' };
 const BAYER = [[0, 2], [3, 1]];
 /* a 3x5 stencil for crates and signs */
 const F3 = {
-  A: '.#.|#.#|###|#.#|#.#', B: '##.|#.#|##.|#.#|##.', D: '##.|#.#|#.#|#.#|##.', G: '.##|#..|#.#|#.#|.##',
-  I: '#|#|#|#|#', L: '#..|#..|#..|#..|###', M: '#...#|##.##|#.#.#|#...#|#...#', O: '.#.|#.#|#.#|#.#|.#.',
-  P: '##.|#.#|##.|#..|#..', R: '##.|#.#|##.|#.#|#.#', '&': '.#..|#.#.|.#..|#.#.|.#.#',
+  A: '.#.|#.#|###|#.#|#.#', B: '##.|#.#|##.|#.#|##.', C: '.##|#..|#..|#..|.##', D: '##.|#.#|#.#|#.#|##.',
+  E: '###|#..|##.|#..|###', G: '.##|#..|#.#|#.#|.##', H: '#.#|#.#|###|#.#|#.#', I: '#|#|#|#|#',
+  K: '#.#|#.#|##.|#.#|#.#', L: '#..|#..|#..|#..|###', M: '#...#|##.##|#.#.#|#...#|#...#', N: '#..#|##.#|#.##|#..#|#..#',
+  O: '.#.|#.#|#.#|#.#|.#.', P: '##.|#.#|##.|#..|#..', R: '##.|#.#|##.|#.#|#.#', S: '.##|#..|.#.|..#|##.',
+  T: '###|.#.|.#.|.#.|.#.', U: '#.#|#.#|#.#|#.#|###', '&': '.#..|#.#.|.#..|#.#.|.#.#',
 };
 const PLANE = ['...........#.', '..........##.', '#############', '.###########.', '....###......'];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -35,7 +38,7 @@ const SEED = today.getFullYear() * 10000 + (today.getMonth() + 1) * 100 + today.
 const INTRO = 1700;      // ms the stage takes to scroll in
 const PAD = 0.4;         // how far it scrolls, as a share of the width, for the nearest layer
 
-let cv, ctx, sky, far, mid, near, S, w, h, gy, capY, boxes, props, clouds, keep;
+let cv, ctx, sky, far, mid, near, S, w, h, gy, capY, boxes, props, clouds, keep, nav, navDx = -1;
 let G, OX = 0;
 let t0 = 0, last = 0, raf = 0, rt = 0, running = false, vw = 0, vh = 0, footH = -1, clearKey = '';
 
@@ -84,6 +87,7 @@ function setup(animate) {
   near = layer(1); use(near); drawNear(r, portrait);
   clouds = makeClouds(r);
   t0 = animate && !reduce ? performance.now() : -1e9;
+  slide(t0 > 0 ? 0 : 1);
 }
 
 /* sky: dithered bands of haze, and a pale sun */
@@ -420,13 +424,8 @@ function drawNear(r, portrait) {
   pavement();
   props = [];
   const at = f => Math.round(w * f);
-  if (portrait) {
-    crates(at(0.25));
-    signpost(at(0.86));
-  } else {
-    crates(at(0.24));
-    signpost(at(0.52));
-  }
+  signpost(at(portrait ? 0.86 : 0.52));   // first: the links must find a place
+  crates(at(portrait ? 0.25 : 0.24));
   // a tuft of grass here and there, where it grows between the setts
   for (let x = -near.pad; x < w; x += 3) {
     if (hash(x, 11) < 0.04 && !props.some(([a, b]) => x >= a && x < b)) {
@@ -468,14 +467,19 @@ function place(x0, x1, top) {
 }
 
 
-function crates(x) {
-  const W = 18, H = 14;
-  let stack = [[x, gy - H, 'LP'], [x + W - 1, gy - H, 'MIP'], [x + 9, gy - 2 * H + 1, 'B&B']];
-  if (!place(x, x + 2 * W - 1, gy - 2 * H + 1)) {
-    if (!place(x, x + 2 * W - 1, gy - H)) return;
-    stack = stack.slice(0, 2);
+/* the crates, as near x as they fit: three of them, else two side by side */
+function crates(pref) {
+  const W = 18, H = 14, span = 2 * W - 1;
+  for (const n of [3, 2]) {
+    for (let k = 0; k < w; k++) {
+      for (const x of k ? [pref - k, pref + k] : [pref]) {
+        if (x < 1 || x + span > w - 1 || !place(x, x + span, n === 3 ? gy - 2 * H + 1 : gy - H)) continue;
+        const stack = [[x, gy - H, 'LP'], [x + W - 1, gy - H, 'MIP'], [x + 9, gy - 2 * H + 1, 'B&B']];
+        for (const [cx, cy, t] of stack.slice(0, n)) crate(cx, cy, W, H, t);
+        return;
+      }
+    }
   }
-  for (const [cx, cy, t] of stack) crate(cx, cy, W, H, t);
 }
 function crate(x, y, W, H, label) {
   const C = P.wood;
@@ -489,27 +493,106 @@ function crate(x, y, W, H, label) {
 }
 
 
-function signpost(x) {
-  const H = 27, wd = tinyWidth('DIAG') + 6, wr = tinyWidth('ROMA') + 6;
-  if (!place(x - wr - 5, x + wd + 6, gy - H)) return;
-  const C = P.wood;
-  fill(C.o, x, gy - H, 4, H);
-  fill(C.f, x + 1, gy - H + 1, 2, H - 1);
-  fill(C.h, x + 1, gy - H + 1, 1, H - 1);
-  board(x - 1, gy - H + 3, 'DIAG', 1);
-  board(x + 5, gy - H + 13, 'ROMA', -1);
-}
-function board(x, y, label, dir) {
-  const C = P.wood, W = tinyWidth(label) + 6, H = 9, x0 = dir > 0 ? x : x - W;
-  fill(C.o, x0, y, W, H);
-  fill(C.pale, x0 + 1, y + 1, W - 2, H - 2);
-  fill(C.h, x0 + 1, y + H - 2, W - 2, 1);
-  for (let i = 1; i <= 4; i++) {
-    const tx = dir > 0 ? x0 + W - 1 + i : x0 - i;
-    fill(C.o, tx, y + i, 1, H - 2 * i);
-    if (H - 2 * i - 2 > 0) fill(C.pale, tx, y + i + 1, 1, H - 2 * i - 2);
+/* The signpost. Its boards are the links to the profiles, nav.signs in the page: each is drawn
+   as pixel SVG on the scene's grid and laid over the canvas, and so is its post, so that the
+   whole signpost goes away with the home screen. Tried in turn, first clear of the Colosseum and then in front of it if need be: the
+   three boards on one post pointing both ways, then all one way, then side by side on short
+   posts when there is little height, and on the smallest screens the logos without the names.
+   A logo is 7x7; '.' lets the wood show through */
+const SB = 9, SPT = 4;   // a board's height, and the length of its point
+const LOGOS = {
+  github: ['.kkkkk.', 'kk.k.kk', 'k.....k', 'k.....k', 'kk...kk', 'k.kk.kk', '.kk.kk.'],
+  scholar: ['...B...', '.BBBBB.', 'BBBBBBB', '.BDDDB.', '..DDD..', '.LLLLL.', '..LLL..'],
+  linkedin: ['.bbbbb.', 'bwbbbbb', 'bbbbbbb', 'bwbwwbb', 'bwbwbwb', 'bwbwbwb', '.bbbbb.'],
+};
+// the face is currentColor, so that CSS can light a board up under the pointer
+const SPAL = { o: P.wood.o, f: 'currentColor', s: P.wood.h, t: P.wood.t, k: '#1f2328', B: '#4285f4', D: '#356ac3', L: '#a0c3ff', b: '#0a66c2', w: '#fff' };
+const PPAL = { o: P.wood.o, q: P.wood.h, p: P.wood.f };   // the post: outline, lit side, wood
+const f3rows = str => [0, 1, 2, 3, 4].map(y => [...str.toUpperCase()].map(ch => F3[ch].split('|')[y]).join('.'));
+let boards = null;
+
+function signpost(pref) {
+  nav = nav || document.querySelector('.signs');
+  if (!nav || !window.PX) return;
+  boards = boards || [...nav.querySelectorAll('.sign')].map(a => ({ a, site: a.dataset.site, text: f3rows(a.dataset.board), svg: {} }));
+  nav.classList.remove('up');
+  // on phones the boards are 18px high: three rows apart, so that a finger finds the right one
+  const gap = S < 3 ? 3 : 1, n = boards.length, tall = 3 + n * SB + (n - 1) * gap + 5, low = 3 + SB + 4;
+  const len = (b, named) => (named ? 13 + b.text[0].length : 11) + SPT;   // a board's full width
+  // boards as [x from the post, row from the top of the post, direction]; posts as x from the first
+  const stack = dirs => ({ named: true, top: tall, posts: [0], boards: dirs.map((d, i) => [d > 0 ? -1 : 5 - len(boards[i], true), 3 + i * (SB + gap), d]) });
+  const row = named => {
+    let x = 0;
+    const bs = boards.map(b => { const at = x; x += len(b, named) + 3; return [at, 3, 1]; });
+    return { named, top: low, posts: bs.map(([at]) => at + 2), boards: bs };
+  };
+  const free = (a, b, y, front) => a >= 1 && b <= w - 1 && clear(a, b, y) && !props.some(([p, q]) => b > p - 3 && a < q + 3)
+    && (front || !keep || b <= keep[0] - 2 || a >= keep[1] + 2);
+  const fits = (L, x, front) => L.boards.every(([dx, dy], i) => free(x + dx, x + dx + len(boards[i], L.named), gy - L.top + dy, front))
+    && L.posts.every(dx => free(x + dx, x + dx + 4, gy - L.top, front));
+  const find = () => {
+    for (const front of [false, true]) {
+      for (const L of [stack([1, -1, 1]), stack([1, 1, 1]), stack([-1, -1, -1]), row(true), row(false)]) {
+        const ends = [...L.boards.map(([dx], i) => [dx, dx + len(boards[i], L.named)]), ...L.posts.map(dx => [dx, dx + 4])];
+        const lo = 1 - Math.min(...ends.map(e => e[0])), hi = w - 1 - Math.max(...ends.map(e => e[1]));
+        for (let k = 0; k <= w; k++) {
+          for (const x of k ? [pref - k, pref + k] : [pref]) if (x >= lo && x <= hi && fits(L, x, front)) return [L, x];
+        }
+      }
+    }
+  };
+  const got = find();
+  if (!got) return;
+  const [L, x] = got, post = PX.svg(['oooo', ...Array(L.top - 1).fill('oqpo')], PPAL).replace('class="px"', 'class="px post"');
+  nav.querySelectorAll('.post').forEach(el => el.remove());
+  for (const dx of L.posts) {
+    const px = x + dx;
+    nav.insertAdjacentHTML('afterbegin', post);
+    nav.firstElementChild.style.left = px * S + 'px';
+    nav.firstElementChild.style.top = (gy - L.top) * S + 'px';
+    props.push([px, px + 4]);
   }
-  tiny(label, x0 + 3, y + 2, C.t);
+  L.boards.forEach(([dx, dy, d], i) => {
+    const b = boards[i], x0 = x + dx, y0 = gy - L.top + dy, old = b.a.querySelector('.brd');
+    props.push([x0, x0 + len(b, L.named)]);
+    if (old) old.remove();
+    b.a.insertAdjacentHTML('beforeend', boardSvg(b, d, L.named));
+    b.a.style.left = x0 * S + 'px';
+    b.a.style.top = y0 * S + 'px';
+  });
+  nav.style.setProperty('--u', S + 'px');
+  nav.style.setProperty('--h', h * S + 'px');
+  nav.classList.add('up');
+}
+
+/* one board, the size of the old street signs: an outlined plank open towards its point, a
+   darker row along the bottom, the logo, then the name in the 3x5 stencil */
+function boardSvg(b, dir, named) {
+  const key = dir + (named ? 'n' : '');
+  if (b.svg[key]) return b.svg[key];
+  const body = named ? 13 + b.text[0].length : 11, W = body + SPT, bx = dir > 0 ? 0 : SPT, open = dir > 0 ? body - 1 : 0;
+  const g = Array.from({ length: SB }, () => Array(W).fill('.'));
+  for (let y = 0; y < SB; y++) {
+    for (let x = 0; x < body; x++) {
+      const edge = y === 0 || y === SB - 1 || (x !== open && (x === 0 || x === body - 1));
+      g[y][bx + x] = edge ? 'o' : y === SB - 2 ? 's' : 'f';
+    }
+  }
+  for (let i = 1; i <= SPT; i++) {
+    const x = dir > 0 ? body - 1 + i : SPT - i;
+    for (let y = i; y < SB - i; y++) g[y][x] = y === i || y === SB - 1 - i ? 'o' : y === SB - 2 - i ? 's' : 'f';
+  }
+  const put = (rows, x0, y0, k) => rows.forEach((r, y) => [...r].forEach((c, x) => { if (c !== '.') g[y0 + y][x0 + x] = k || c; }));
+  put(LOGOS[b.site], bx + 2, 1);
+  if (named) put(b.text, bx + 11, 2, 't');
+  return (b.svg[key] = PX.svg(g.map(r => r.join('')), SPAL).replace('class="px"', 'class="px brd"'));
+}
+
+/* while the stage scrolls in, the boards ride along with the street */
+function slide(e) {
+  if (!nav || !near) return;
+  const d = (near.pad - Math.round(near.pad * e)) * S;
+  if (d !== navDx) nav.style.setProperty('--dx', (navDx = d) + 'px');
 }
 
 
@@ -584,6 +667,7 @@ function frame(t) {
   ctx.drawImage(mid.c, off(mid), 0);
   ctx.drawImage(near.c, off(near), 0);
   OX = 0;
+  slide(e);
 }
 
 function loop(t) {
@@ -615,7 +699,7 @@ function stop() {
 
 /* the home screen's name, subtitle and menu as [left, right, bottom, top] in page pixels; null when it is not shown */
 function clearance() {
-  const kids = [...document.querySelectorAll('.title.on > *')];
+  const kids = [...document.querySelectorAll('.title.on > :not(.signs)')];
   return kids.length ? kids.map(k => { const b = k.getBoundingClientRect(); return [b.left, b.right, b.bottom + scrollY, b.top + scrollY]; }) : null;
 }
 const keyOf = c => (c ? c.map(a => a.map(Math.round).join()).join('|') : '');

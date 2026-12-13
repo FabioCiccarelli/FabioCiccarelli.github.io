@@ -1,5 +1,5 @@
-/* Home screen logic: pixel text, the menu, one section per URL hash (#research/2 is the
-   second page of papers), and a plain text mode with the same pages, for people in a hurry.
+/* Home screen logic: pixel text, the menu, one section per URL hash (#working/2 is the second
+   page of working papers), and a plain text mode with the same pages, for people in a hurry.
    Without JavaScript every section shows, one after the other, with every paper. */
 {
 const root = document.documentElement;
@@ -14,35 +14,39 @@ root.classList.add('game');
 $$('[data-px]').forEach(el => PX.text(el));
 $$('[data-logo]').forEach(el => PX.logo(el));
 
-const SCREENS = ['research', 'teaching', 'cv', 'contact'];
+const SCREENS = ['research', 'published', 'working', 'teaching', 'cv', 'contact'];
+const PARENT = { published: 'research', working: 'research' };   // where Back and Esc lead
 const screens = $$('.screen');
 const links = $$('.menu a');
 const plainBtn = $('#plain');
 links.forEach(a => a.insertAdjacentHTML('afterbegin', `<span class="cur">${PX.svg(PX.grid('►'))}</span>`));
 let cur = '', sel = 0;
 
-/* research: four papers a page, newest first; older ones are a page turn away */
+/* the lists of papers: four a page, newest first; older ones are a page turn away */
 const PER = 4;
-const papers = $$('#research .entries > li');
-const pages = Math.max(1, Math.ceil(papers.length / PER));
-const pager = $('#research .pager'), prevPg = $('.pg.prev', pager), nextPg = $('.pg.next', pager), pgn = $('.pgn', pager);
-let page = 0;
-pager.hidden = pages < 2;
+const lists = {};
+$$('.screen').forEach(sec => {
+  const pager = $('.pager', sec);
+  if (!pager) return;
+  const papers = $$('.entries > li', sec), pages = Math.max(1, Math.ceil(papers.length / PER));
+  pager.hidden = pages < 2;
+  lists[sec.id] = { id: sec.id, papers, pages, page: 0, prev: $('.pg.prev', pager), next: $('.pg.next', pager), pgn: $('.pgn', pager) };
+});
 
-function paginate(n) {
-  n = Math.min(Math.max(1, n), pages);
-  if (n === page) return false;
-  page = n;
-  papers.forEach((li, i) => {
+function paginate(L, n) {
+  n = Math.min(Math.max(1, n), L.pages);
+  if (n === L.page) return false;
+  L.page = n;
+  L.papers.forEach((li, i) => {
     const on = Math.floor(i / PER) + 1 === n;
     li.hidden = !on;
     li.classList.toggle('top', on && i % PER === 0);
   });
-  prevPg.classList.toggle('off', n === 1);
-  nextPg.classList.toggle('off', n === pages);
-  prevPg.href = '#research' + (n > 2 ? '/' + (n - 1) : '');
-  nextPg.href = '#research/' + Math.min(n + 1, pages);
-  PX.text(pgn, `Page ${n}/${pages}`);
+  L.prev.classList.toggle('off', n === 1);
+  L.next.classList.toggle('off', n === L.pages);
+  L.prev.href = '#' + L.id + (n > 2 ? '/' + (n - 1) : '');
+  L.next.href = '#' + L.id + '/' + Math.min(n + 1, L.pages);
+  PX.text(L.pgn, `Page ${n}/${L.pages}`);
   return true;
 }
 
@@ -59,22 +63,28 @@ function show(id) {
   screens.forEach(s => s.classList.toggle('on', s.id === id));
   scrollTo(0, 0);
   if (id === 'start') {
-    const i = links.findIndex(a => a.hash === '#' + prev);
+    const i = links.findIndex(a => a.hash === '#' + (PARENT[prev] || prev));
     select(i < 0 ? sel : i);
     if (prev) links[sel].focus({ preventScroll: true });
     Sky.refit();
   } else {
-    $('#' + id + ' h2').focus({ preventScroll: true });
+    // back from a list of papers: on the button that opened it
+    const from = PARENT[prev] === id && $(`#${id} a[href="#${prev}"]`);
+    (from || $('#' + id + ' h2')).focus({ preventScroll: true });
   }
 }
 
-/* #research/2 -> the research screen, page 2 */
+/* #working/2 -> the working papers, page 2. Every other list goes back to its first page */
 function route() {
   const [id, n] = location.hash.slice(1).split('/');
-  const turned = paginate(id === 'research' ? parseInt(n, 10) || 1 : 1);
-  if (id === 'research' && cur === 'research' && turned) {
+  let turned = false;
+  for (const L of Object.values(lists)) {
+    const t = paginate(L, L.id === id ? parseInt(n, 10) || 1 : 1);
+    if (L.id === id) turned = t;
+  }
+  if (turned && cur === id) {
     scrollTo(0, 0);
-    $('#research h2').focus({ preventScroll: true });
+    $('#' + id + ' h2').focus({ preventScroll: true });
   }
   show(id);
 }
@@ -92,7 +102,7 @@ function setPlain(on) {
 }
 
 /* input: arrows and Enter on the home menu (arcade only), left and right arrows to turn the
-   pages of papers, Esc or Backspace to go back */
+   pages of papers, Esc or Backspace to go back: from a list of papers to Research, else home */
 addEventListener('keydown', e => {
   if (e.altKey || e.ctrlKey || e.metaKey) return;
   const k = e.key, t = e.target, onCtl = t.closest && t.closest('a,button');
@@ -108,12 +118,12 @@ addEventListener('keydown', e => {
     }
   } else if (k === 'Escape' || (k === 'Backspace' && !onCtl)) {
     e.preventDefault();
-    location.hash = 'start';
-  } else if (cur === 'research' && (k === 'ArrowLeft' || k === 'ArrowRight')) {
-    const to = page + (k === 'ArrowRight' ? 1 : -1);
-    if (to >= 1 && to <= pages) {
+    location.hash = PARENT[cur] || 'start';
+  } else if (lists[cur] && (k === 'ArrowLeft' || k === 'ArrowRight')) {
+    const L = lists[cur], to = L.page + (k === 'ArrowRight' ? 1 : -1);
+    if (to >= 1 && to <= L.pages) {
       e.preventDefault();
-      location.hash = 'research' + (to > 1 ? '/' + to : '');
+      location.hash = cur + (to > 1 ? '/' + to : '');
     }
   }
 });

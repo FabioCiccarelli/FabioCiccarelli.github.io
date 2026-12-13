@@ -98,6 +98,22 @@ a { color: var(--rust); }
 .menu a.sel { color: var(--yellow); }
 .menu a.sel .cur { visibility: visible; animation: blink 0.9s steps(1) infinite; }
 
+/* the profiles: boards of the signpost in the street, which js/field.js draws and places on the
+   scene's grid. Without JavaScript, and in text mode, a row of links with their logos */
+.signs { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; }
+.sign { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; text-decoration: none; }
+.sign .ico { flex: none; width: 22px; height: 22px; }
+.sign .brd, .signs .post { display: none; }
+.game:not(.plain) .signs { display: block; position: fixed; left: 0; bottom: 0; width: 100%; height: var(--h, 0px); transform: translateX(var(--dx, 0px)); pointer-events: none; }
+.game:not(.plain) .signs:not(.up) { display: none; }
+.game:not(.plain) .sign { position: absolute; display: block; min-height: 0; color: #dcb67a; pointer-events: auto; }
+.game:not(.plain) .sign:hover, .game:not(.plain) .sign:focus-visible { color: var(--yellow); }
+.game:not(.plain) .sign .ico { display: none; }
+.game:not(.plain) .sign .nm { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.game:not(.plain) .sign .brd { display: block; }
+.game:not(.plain) .signs .post { display: block; position: absolute; }
+.shade .signs .px { filter: none; }
+
 /* sections: a briefing sheet on a riveted steel frame */
 .panelscr { justify-content: center; align-items: flex-start; padding: clamp(16px, 4vh, 48px) 16px 64px; }
 .panel {
@@ -157,6 +173,11 @@ a { color: var(--rust); }
 .photo::before { content: ""; position: absolute; z-index: 1; top: -18px; left: 50%; width: 76px; height: 24px; margin-left: -38px; background: rgba(224, 208, 160, 0.85); box-shadow: 0 0 0 1px rgba(26, 18, 11, 0.12); transform: rotate(4deg); }
 .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .lead { margin: 0 0 22px; max-width: 62ch; font-size: 17px; }
+/* research: a few paragraphs, then a button for each list of papers */
+.about p { margin: 0 0 16px; max-width: 62ch; font-size: 17px; }
+.choices { display: flex; flex-wrap: wrap; gap: 16px 20px; margin: 30px 0 0; }
+.choices .btn { margin-top: 0; }
+.nw { white-space: nowrap; }
 .btn { display: inline-flex; align-items: center; min-height: 48px; margin-top: 32px; padding: 10px 20px; background: linear-gradient(var(--yellow) 0 50%, #ffb21f 50% 100%); color: var(--ink); border: 3px solid var(--ink); box-shadow: 0 5px 0 var(--ink); font-weight: 600; text-decoration: none; }
 .btn:hover { background: linear-gradient(#ffe77a 0 50%, var(--yellow) 50% 100%); }
 .btn:active { transform: translateY(5px); box-shadow: none; }
@@ -200,6 +221,9 @@ a { color: var(--rust); }
 .plain .menu a { justify-content: center; padding: 0 calc(var(--u-menu) * 2); color: #8e2b25; font-size: calc(var(--u-menu) * 9.5); line-height: 1.2; text-decoration: none; }
 .plain .menu a:hover { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.14em; }
 .plain .menu a:focus-visible { outline: 3px solid #8e2b25; outline-offset: 2px; }
+.plain .signs { margin-top: clamp(8px, 2vh, 20px); }
+.plain .sign { color: #1d1d1f; font-size: 18px; font-weight: 400; }
+.plain .sign:hover .nm { text-decoration: underline; text-underline-offset: 3px; }
 /* sections */
 .plain .panel, .plain .panel.narrow { width: auto; margin: 0; padding: 0; background: none; border: 0; border-image: none; outline: 0; box-shadow: none; }
 .plain .panel.narrow { max-width: 600px; margin: 0 auto; }
@@ -221,6 +245,7 @@ a { color: var(--rust); }
 .plain .photo { margin: 18px 0 8px; border: 0; outline: 0; box-shadow: none; transform: none; }
 .plain .photo::before { display: none; }
 .plain .btn, .plain .btn:hover { background: #8e2b25; color: #fff; border: 0; box-shadow: none; }
+.plain .about { margin-top: 18px; }
 .plain .clist { margin-top: 18px; }
 .plain .foot { display: flex; padding: 20px 0 24px; background: none; border: 0; border-top: 1px solid #e3e3e3; color: #555; }
 .plain .foot button { background: #f1f1f1; color: #1d1d1f; border: 0; box-shadow: none; }
