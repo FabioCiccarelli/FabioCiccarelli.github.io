@@ -99,19 +99,13 @@ a { color: var(--rust); }
 .menu a.sel .cur { visibility: visible; animation: blink 0.9s steps(1) infinite; }
 
 /* the profiles: boards of the signpost in the street, which js/field.js draws and places on the
-   scene's grid. Without JavaScript, and in text mode, a row of links with their logos */
-.signs { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; }
-.sign { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; text-decoration: none; }
-.sign .ico { flex: none; width: 22px; height: 22px; }
-.sign .brd, .signs .post { display: none; }
-.game:not(.plain) .signs { display: block; position: fixed; left: 0; bottom: 0; width: 100%; height: var(--h, 0px); transform: translateX(var(--dx, 0px)); pointer-events: none; }
-.game:not(.plain) .signs:not(.up) { display: none; }
-.game:not(.plain) .sign { position: absolute; display: block; min-height: 0; color: #dcb67a; pointer-events: auto; }
-.game:not(.plain) .sign:hover, .game:not(.plain) .sign:focus-visible { color: var(--yellow); }
-.game:not(.plain) .sign .ico { display: none; }
-.game:not(.plain) .sign .nm { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.game:not(.plain) .sign .brd { display: block; }
-.game:not(.plain) .signs .post { display: block; position: absolute; }
+   scene's grid. Arcade only: text mode, and the page without JavaScript, have them in Contact */
+.signs { display: none; }
+.game:not(.plain) .signs.up { display: block; position: fixed; left: 0; bottom: 0; width: 100%; height: var(--h, 0px); transform: translateX(var(--dx, 0px)); pointer-events: none; }
+.sign { position: absolute; display: block; color: #dcb67a; text-decoration: none; pointer-events: auto; }
+.sign:hover, .sign:focus-visible { color: var(--yellow); }
+.sign .nm { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.signs .post { position: absolute; }
 .shade .signs .px { filter: none; }
 
 /* sections: a briefing sheet on a riveted steel frame */
@@ -223,9 +217,6 @@ a { color: var(--rust); }
 .plain .menu a { justify-content: center; padding: 0 calc(var(--u-menu) * 2); color: #8e2b25; font-size: calc(var(--u-menu) * 9.5); line-height: 1.2; text-decoration: none; }
 .plain .menu a:hover { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.14em; }
 .plain .menu a:focus-visible { outline: 3px solid #8e2b25; outline-offset: 2px; }
-.plain .signs { margin-top: clamp(8px, 2vh, 20px); }
-.plain .sign { color: #1d1d1f; font-size: 18px; font-weight: 400; }
-.plain .sign:hover .nm { text-decoration: underline; text-underline-offset: 3px; }
 /* sections */
 .plain .panel, .plain .panel.narrow { width: auto; margin: 0; padding: 0; background: none; border: 0; border-image: none; outline: 0; box-shadow: none; }
 .plain .panel.narrow { max-width: 600px; margin: 0 auto; }
